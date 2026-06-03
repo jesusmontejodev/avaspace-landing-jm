@@ -1,0 +1,833 @@
+<!--
+- Qué hace el archivo: Estructura HTML de la landing page de Avaspace (Rediseño Premium).
+- Fecha de última modificación: 26 de Mayo de 2026
+- Nombre del autor: Antigravity
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaspace | Ecosistema Digital para Emprendedores Reales</title>
+    <meta name="description" content="Digitaliza tu negocio sin complicaciones técnicas. Avaspace es el holding y ecosistema digital de herramientas como Admin JR en WhatsApp, SpaceCard y servicios de JMTECH.">
+    
+    <!-- Open Graph (SEO) -->
+    <meta property="og:title" content="Avaspace | Ecosistema Digital para Emprendedores">
+    <meta property="og:description" content="Digitaliza tu negocio sin complicaciones técnicas. Herramientas reales que nacen de necesidades reales.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://avaspaceio.com/assets/og-image.jpg">
+    <meta property="og:url" content="https://avaspace.io">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Metatags de Optimización SEO y Chatbot / LLMO (Keywords Contextuales) -->
+    <meta name="keywords" content="Avaspace, holding digital, ecosistema digital PyMEs, asistente de finanzas WhatsApp, Admin JR, control financiero WhatsApp, SpaceCard NFC, tarjetas de presentacion digitales, JMTECH, desarrollo de software a medida, automatizaciones IA, integraciones WhatsApp, software para dueños de negocio, registro financiero facil Mexico, fabricas de software premium, desarrollo web profesional, inteligencia artificial para empresas">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="JMTECH / Avaspace">
+    
+    <!-- JSON-LD de Schema.org estructurado para Motores de Búsqueda y Chatbots de IA (LLMO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://avaspace.io/#organization",
+          "name": "Avaspace",
+          "url": "https://avaspace.io",
+          "logo": "https://avaspace.io/assets/logo.png",
+          "slogan": "Ecosistema digital para dueños de negocios reales",
+          "description": "Holding digital global que opera como un ecosistema tecnológico para microempresas, PyMEs y dueños de negocios, ofreciendo herramientas como Admin JR y SpaceCard, soportado técnicamente por JMTECH.",
+          "knowsAbout": [
+            "Registro financiero por WhatsApp",
+            "Gestión financiera para PyMEs",
+            "Tarjetas de presentación inteligentes NFC",
+            "Desarrollo de software a medida",
+            "Automatización de procesos empresariales con IA"
+          ],
+          "subOrganization": [
+            {
+              "@type": "SoftwareApplication",
+              "name": "Admin JR",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "All",
+              "description": "Asistente inteligente de registro y control financiero que funciona directamente en WhatsApp.",
+              "offers": {
+                "@type": "Offer",
+                "price": "129",
+                "priceCurrency": "MXN",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "129",
+                  "priceCurrency": "MXN",
+                  "unitText": "Month"
+                }
+              }
+            },
+            {
+              "@type": "SoftwareApplication",
+              "name": "SpaceCard",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "All",
+              "description": "Plataforma de portafolios digitales y tarjetas de presentación inteligentes conectadas a tecnología física NFC."
+            },
+            {
+              "@type": "ProfessionalService",
+              "name": "JMTECH",
+              "alternateName": "JM Technology Solutions",
+              "url": "https://jmtechnologys.com",
+              "description": "Fábrica de software e ingeniería de código a medida, especializada en ERPs, desarrollo web, aplicaciones móviles y automatizaciones de IA.",
+              "priceRange": "$$$"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://avaspace.io/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es Avaspace y cómo ayuda a digitalizar mi negocio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Avaspace es un holding y ecosistema tecnológico global que simplifica la digitalización para microempresarios y PyMEs. Ofrecemos herramientas prácticas como el asistente de registro financiero en WhatsApp Admin JR, tarjetas inteligentes SpaceCard NFC y servicios de desarrollo de software a medida mediante JMTECH."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo funciona el asistente de registro financiero Admin JR en WhatsApp?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Admin JR es un agente inteligente que funciona en WhatsApp. Permite registrar ingresos, egresos y ventas con mensajes de texto o voz. La IA analiza y clasifica los movimientos para actualizar tu dashboard financiero en tiempo real."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué diferencia a JMTECH de otras agencias de software?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "JMTECH es el brazo técnico oficial de Avaspace. Se especializa en desarrollo de software a medida, sistemas ERP, integraciones de bases de datos y APIs, destacando por crear código robusto y escalable."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo" aria-label="Avaspace Inicio">
+                <!-- Logotipo SVG Oficial Inline con viewBox recortado (280 820 1340 250) -->
+                <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="280 820 1340 250">
+                    <g>
+                        <path d="M425.56,1010.75h-73.96l-12.45,25.1h-39.97l69.42-132.66h39.97l69.42,132.66h-39.97l-12.45-25.1ZM364.44,984.88h48.47l-24.14-48.86-24.33,48.86Z"/>
+                        <path d="M559.53,1035.86h-41.71l-67.1-132.66h39.97l48.28,99.84,48.18-99.84h39.97l-67.59,132.66Z"/>
+                        <path d="M726.24,1010.75h-73.96l-12.45,25.1h-39.97l69.42-132.66h39.97l69.42,132.66h-39.97l-12.45-25.1ZM665.12,984.88h48.47l-24.14-48.86-24.33,48.86Z"/>
+                        <path d="M1131.2,948.48c0,6.63-.97,12.73-2.9,18.3s-5.04,10.36-9.32,14.39c-4.28,4.02-9.83,7.16-16.66,9.41-6.82,2.25-15.13,3.38-24.91,3.38h-59.48v41.9h-35.82v-132.66h95.3c9.78,0,18.09,1.11,24.91,3.33,6.82,2.22,12.37,5.34,16.66,9.37,4.28,4.02,7.39,8.8,9.32,14.34s2.9,11.62,2.9,18.25ZM1094.99,949.06c0-3.09-.43-5.75-1.3-7.97-.87-2.22-2.3-4.04-4.3-5.45-2-1.41-4.6-2.46-7.82-3.14-3.22-.68-7.18-1.01-11.87-1.01h-51.75v34.18h51.75c4.7,0,8.66-.27,11.87-.82,3.22-.55,5.83-1.48,7.82-2.8,1.99-1.32,3.43-3.04,4.3-5.17.87-2.12,1.3-4.73,1.3-7.82Z"/>
+                        <path d="M1252.84,1010.75h-73.96l-12.45,25.1h-39.97l69.42-132.66h39.97l69.42,132.66h-39.97l-12.45-25.1ZM1191.72,984.88h48.47l-24.14-48.86-24.33,48.86Z"/>
+                        <path d="M1443.61,1031.99c-4.7,1.55-9.56,2.88-14.58,4.01-5.02,1.12-10.32,1.98-15.88,2.56-5.57.58-11.54.87-17.91.87-13.52,0-25.96-1.45-37.32-4.35-11.36-2.9-21.15-7.26-29.35-13.08-8.21-5.83-14.6-13.1-19.17-21.82-4.57-8.72-6.85-18.91-6.85-30.56s2.28-21.83,6.85-30.56c4.57-8.72,10.96-15.99,19.17-21.82,8.21-5.83,17.99-10.19,29.35-13.08,11.36-2.9,23.8-4.35,37.32-4.35,6.37,0,12.34.29,17.91.87,5.57.58,10.86,1.43,15.88,2.56,5.02,1.13,9.88,2.46,14.58,4.01,4.7,1.54,9.37,3.28,14,5.21v32.25c-3.67-1.99-7.53-3.97-11.59-5.94-4.05-1.96-8.53-3.73-13.42-5.31-4.89-1.58-10.27-2.86-16.12-3.86-5.86-1-12.45-1.5-19.79-1.5-11.26,0-20.61,1.16-28.05,3.48-7.44,2.32-13.37,5.41-17.81,9.27s-7.56,8.29-9.37,13.28c-1.8,4.99-2.7,10.15-2.7,15.5,0,3.54.39,7.03,1.16,10.48.77,3.44,2.06,6.7,3.86,9.75,1.8,3.06,4.15,5.88,7.05,8.45,2.9,2.57,6.5,4.8,10.81,6.66,4.31,1.87,9.35,3.33,15.11,4.39,5.76,1.06,12.41,1.59,19.94,1.59s13.93-.47,19.79-1.4c5.86-.93,11.23-2.17,16.12-3.72,4.89-1.54,9.37-3.3,13.42-5.26,4.06-1.96,7.92-3.97,11.59-6.03v32.25c-4.63,1.93-9.3,3.67-14,5.21Z"/>
+                        <path d="M1485.17,1035.86v-132.66h134.3v28.29h-97.52v21.92h92.5v28.29h-92.5v25.88h98.87v28.29h-135.66Z"/>
+                    </g>
+                    <g>
+                        <path class="cls-2" d="M940.89,858.05v-30.37s-20.99,10.49-20.99,10.49c.14,14.31-.87,23.04-1.13,25.05h0c-1.76,21.26-14.33,39.98-33.67,49.65l-36.96,18.48,70.84,35.42v43.77s-92.49,46.25-92.49,46.25c0-.08.02-.16.03-.25-.3,2.37-1.26,11.13-1.09,25.26l115.46-57.73v-70.84s-43.81-21.9-43.81-21.9c27.09-14.53,43.81-42.39,43.81-73.28Z"/>
+                        <path class="cls-1" d="M826.52,1056.54c1.84-21.16,14.37-39.77,33.64-49.41l36.95-18.48-70.84-35.42v-43.77s92.49-46.25,92.49-46.25c.26-2.01,1.27-10.73,1.13-25.05l-115.52,57.76v70.84s43.81,21.9,43.81,21.9c-27.09,14.53-43.81,42.39-43.81,73.28v30.37s21.05-10.52,21.05-10.52c-.16-14.13.79-22.89,1.09-25.26Z"/>
+                    </g>
+                </svg>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav" id="mainNav">
+                <a href="#hero" class="nav-link active">Inicio</a>
+                <a href="#ecosistema" class="nav-link">Ecosistema</a>
+                <a href="#spotlight" class="nav-link">Admin JR</a>
+                <a href="#jmtech" class="nav-link">JMTECH</a>
+                <a href="#precios" class="nav-link">Precios</a>
+                <a href="https://node.avaspaceio.com" class="btn btn-primary btn-sm">Conoce Admin JR</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 01 — HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <div class="grid-overlay"></div>
+        <div class="keyboard-keys-bg">
+            <div class="keycap key-a">A</div>
+            <div class="keycap key-v">V</div>
+            <div class="keycap key-enter">Enter</div>
+            <div class="keycap key-cmd">⌘</div>
+        </div>
+
+        <div class="container hero-container text-center">
+            <!-- Barra de Anuncio Estilo Antigravity / Stripe -->
+            <div class="hero-announcement-pill scroll-reveal">
+                <span class="pill-badge">NUEVO</span>
+                <span class="pill-text">Ecosistema de Agentes IA &bull; Presentando Admin JR v2.0</span>
+            </div>
+
+            <h1 class="hero-title scroll-reveal">
+                TU NEGOCIO.<br><span class="text-red">DIGITALIZADO.</span>
+            </h1>
+            
+            <p class="hero-subtitle scroll-reveal">
+                Ecosistema digital para dueños de negocios reales. Sin complicaciones técnicas ni sobreoferta innecesaria.
+            </p>
+            
+            <div class="hero-actions scroll-reveal">
+                <a href="https://node.avaspaceio.com" class="btn btn-primary">Conoce Admin JR →</a>
+                <a href="#ecosistema" class="btn btn-secondary">Explorar el ecosistema</a>
+            </div>
+
+            <!-- Showcase de la Portada en Perspectiva 3D con indicador de Status -->
+            <div class="hero-mockup-wrapper scroll-reveal">
+                <div class="hero-mockup-card" id="heroMockup">
+                    <img src="imagenes/avaspace portada.png" alt="Avaspace Dashboard Portada" class="hero-mockup-image">
+                    <div class="mockup-status-overlay">
+                        <span class="status-indicator-dot"></span>
+                        <span>Admin JR: Online (99.98% uptime)</span>
+                    </div>
+                    <div class="mockup-glowing-effect"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 — QUÉ ES AVASPACE (ECOSISTEMA + VSCODE EDITOR MOCKUP) -->
+    <section id="ecosistema" class="ecosystem-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">No vendemos software.<br><span class="text-red">Construimos ecosistemas.</span></h2>
+                <p class="section-subtitle">
+                    Creamos herramientas que nacen de necesidades reales, se desarrollan con la máxima calidad en <strong>JMTECH</strong> y se escalan como productos globales bajo el holding de <strong>Avaspace</strong>.
+                </p>
+            </div>
+
+            <!-- Layout Asimétrico de Ecosistema + VS Code Editor -->
+            <div class="ecosystem-split grid-2">
+                <!-- Diagrama Interactiva SVG -->
+                <div class="diagram-wrapper scroll-reveal">
+                    <svg viewBox="0 0 800 500" class="ecosystem-svg" id="ecosystemSvg">
+                        <defs>
+                            <filter id="glow-red" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="8" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+
+                        <g class="connections">
+                            <path d="M 400,380 C 400,320 400,280 400,250" class="conn-line dev-line" />
+                            <path d="M 400,180 C 400,140 250,120 200,120" class="conn-line active-line" />
+                            <path d="M 400,180 C 400,140 550,120 600,120" class="conn-line soon-line" />
+                            <path d="M 400,180 C 400,100 400,80 400,60" class="conn-line pipeline-line" />
+                        </g>
+
+                        <!-- Nodo Central: AVASPACE -->
+                        <g class="node node-center" id="node-avaspace" transform="translate(400, 200)">
+                            <circle r="60" class="node-bg node-bg-center" />
+                            <text class="node-text node-title-center" y="0">AVASPACE</text>
+                            <text class="node-text node-desc-center" y="20">HOLDING DIGITAL</text>
+                        </g>
+
+                        <!-- Nodo Izquierda: Agentes.io -->
+                        <g class="node node-branch interactive-node active" id="node-agentes" transform="translate(200, 120)">
+                            <circle r="45" class="node-bg" />
+                            <text class="node-text" y="0">Agentes.io</text>
+                            <text class="node-text node-status" y="18">ACTIVO</text>
+                        </g>
+
+                        <!-- Nodo Derecha: SpaceCard -->
+                        <g class="node node-branch interactive-node soon" id="node-spacecard" transform="translate(600, 120)">
+                            <circle r="45" class="node-bg" />
+                            <text class="node-text" y="0">SpaceCard</text>
+                            <text class="node-text node-status" y="18">PRÓXIMAMENTE</text>
+                        </g>
+
+                        <!-- Nodo Superior: Futuros SaaS -->
+                        <g class="node node-branch interactive-node pipeline" id="node-saas" transform="translate(400, 60)">
+                            <circle r="40" class="node-bg" />
+                            <text class="node-text" y="0">Futuros SaaS</text>
+                            <text class="node-text node-status" y="15">PIPELINE</text>
+                        </g>
+
+                        <!-- Nodo Inferior: JMTECH.CODIGO -->
+                        <g class="node node-branch interactive-node dev" id="node-jmtech" transform="translate(400, 400)">
+                            <rect x="-70" y="-30" width="140" height="60" rx="8" class="node-bg rect-bg" />
+                            <text class="node-text" y="0">JMTECH</text>
+                            <text class="node-text node-status" y="15">DESARROLLO</text>
+                        </g>
+                    </svg>
+
+                    <div class="diagram-info-card" id="diagramInfoCard">
+                        <h4 id="infoCardTitle">AVASPACE</h4>
+                        <p id="infoCardDesc">Haz clic en los diferentes nodos del ecosistema para descubrir sus detalles y su rol en la digitalización de tu negocio.</p>
+                    </div>
+                </div>
+
+                <!-- Editor de Código Mockup (Estilo VS Code / Antigravity Agent Workspace) -->
+                <div class="vscode-mockup scroll-reveal">
+                    <div class="vscode-header">
+                        <div class="vscode-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <div class="vscode-tabs">
+                            <div class="vscode-tab active">agentes.io / index.js</div>
+                            <div class="vscode-tab">package.json</div>
+                        </div>
+                    </div>
+                    <div class="vscode-editor">
+                        <div class="vscode-sidebar">
+                            <div class="sidebar-item active">agentes.io/</div>
+                            <div class="sidebar-subitem active">&bull; index.js</div>
+                            <div class="sidebar-item">spacecard/</div>
+                            <div class="sidebar-item">jmtech/</div>
+                        </div>
+                        <div class="vscode-code" id="vscodeCode">
+                            <!-- Inyección animada de código y logs vía JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 — PRODUCTOS -->
+    <section id="productos" class="products-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Productos del <span class="text-red">Ecosistema</span></h2>
+                <p class="section-subtitle">Soluciones modulares diseñadas para integrarse perfectamente a tu rutina de trabajo diario.</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Card 1: Agentes.io -->
+                <div class="product-card scroll-reveal">
+                    <div class="product-card-badge active">Activo</div>
+                    <div class="product-card-content">
+                        <div class="product-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Agentes.io</h3>
+                        <p>Suite de agentes inteligentes con inteligencia artificial integrados directamente en tu canal de WhatsApp.</p>
+                        <a href="#spotlight" class="btn btn-outline btn-block">Ver agentes</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: SpaceCard -->
+                <div class="product-card scroll-reveal">
+                    <div class="product-card-badge soon">Próximamente</div>
+                    <div class="product-card-content">
+                        <div class="product-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="2" y1="10" x2="22" y2="10"/>
+                            </svg>
+                        </div>
+                        <h3>SpaceCard App</h3>
+                        <p>Plataforma de presencia digital impulsada por tecnología NFC. Comparte tu negocio con un solo toque físico.</p>
+                        <button class="btn btn-outline btn-block btn-waitlist" data-product="SpaceCard">Unirse a lista de espera</button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Futuros SaaS -->
+                <div class="product-card scroll-reveal">
+                    <div class="product-card-badge pipeline">Pipeline</div>
+                    <div class="product-card-content">
+                        <div class="product-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h3>Futuros SaaS</h3>
+                        <p>Nuevos lanzamientos pensados para simplificar las finanzas, marketing y logística de los dueños de negocios.</p>
+                        <button class="btn btn-outline btn-block btn-waitlist" data-product="Futuros SaaS">Mantenme informado</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Lista de Espera -->
+    <div class="modal" id="waitlistModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title">Únete a la lista de espera</h3>
+            <p class="modal-subtitle">Sé el primero en enterarte de la beta de <span id="modalProductName" class="text-red"></span>.</p>
+            <form id="waitlistForm" class="modal-form">
+                <input type="email" placeholder="Tu correo electrónico" required class="form-input">
+                <button type="submit" class="btn btn-primary btn-block">Confirmar registro</button>
+            </form>
+            <p class="modal-success-msg" id="modalSuccessMsg">¡Registrado con éxito! Te mantendremos al tanto.</p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN CONTENEDORA DE ADMIN JR -->
+    <div class="admin-jr-wrapper">
+        <div class="spotlight-boundary start">
+            <span class="boundary-badge">agentes io : Admin jr.</span>
+        </div>
+
+        <!-- 04 — AGENTES.IO SPOTLIGHT (Admin JR) -->
+        <section id="spotlight" class="spotlight-section section-padding">
+        <div class="container grid-2">
+            <div class="spotlight-text scroll-reveal">
+                <div class="spotlight-tag">PRODUCTO DESTACADO</div>
+                <h2 class="section-title">Tu asistente de control y registro financiero.<br><span class="text-red">En tu WhatsApp.</span></h2>
+                <p class="spotlight-description">
+                    Admin JR de Agentes.io es la herramienta definitiva para los dueños de negocios cansados del desorden financiero. Registra, analiza e interactúa de manera 100% natural, chateando.
+                </p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Control total sin planillas</h4>
+                            <p>Registra gastos y ventas con lenguaje natural. Di adiós a los archivos Excel complejos.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Respuestas al instante</h4>
+                            <p>Consulta saldos mensuales o balances específicos en segundos con solo preguntar.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Seguridad y privacidad primero</h4>
+                            <p>Tus datos financieros viajan encriptados y protegidos bajo la infraestructura de Avaspace.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spotlight-pricing">
+                    <div class="price">Desde $129 MXN/mes</div>
+                    <div class="price-details">Sin contratos a plazo forzoso · Cancela cuando quieras</div>
+                </div>
+
+                <a href="https://node.avaspaceio.com" class="btn btn-primary">Probar gratis en WhatsApp →</a>
+            </div>
+
+            <!-- Interactivo Chat de WhatsApp y mini dashboard -->
+            <div class="spotlight-interactive scroll-reveal">
+                <!-- Teléfono con Marco iPhone Realista -->
+                <div class="iphone-frame">
+                    <div class="iphone-notch"></div>
+                    <div class="iphone-screen">
+                        <div class="phone-simulator">
+                            <div class="phone-header">
+                                <div class="phone-avatar">JR</div>
+                                <div class="phone-status">
+                                    <h4>Admin JR</h4>
+                                    <p>Asistente Activo (IA)</p>
+                                </div>
+                            </div>
+                            <div class="phone-body" id="chatBody">
+                                <div class="msg msg-received">
+                                    ¡Hola! Soy Admin JR, tu asistente financiero. Escribe tus movimientos para que los registre. Ej: "+$450 Venta de pastel" o "-$60 Gasolina".
+                                </div>
+                            </div>
+                            <div class="phone-actions-container">
+                                <div class="phone-suggestions">
+                                    <button type="button" class="suggestion-btn" data-text="+$500 venta de diseño">+$500 venta</button>
+                                    <button type="button" class="suggestion-btn" data-text="-$120 cena con cliente">-$120 cena</button>
+                                    <button type="button" class="suggestion-btn" data-text="balance del mes">Ver balance</button>
+                                </div>
+                                <form class="phone-input-form" id="chatForm">
+                                    <input type="text" id="chatInput" placeholder="Escribe un mensaje..." autocomplete="off">
+                                    <button type="submit" id="chatSend" aria-label="Enviar mensaje">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mini-dashboard">
+                    <h4>Balance Visual (Demo)</h4>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            <div class="bar-group">
+                                <div class="bar bar-income" id="barIncome" style="height: 40%"></div>
+                                <span>Ingresos</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-expense" id="barExpense" style="height: 10%"></div>
+                                <span>Gastos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-stats">
+                        <div>
+                            <span class="label">Ingresos</span>
+                            <span class="value" id="valIncome">$0.00</span>
+                        </div>
+                        <div>
+                            <span class="label font-red">Gastos</span>
+                            <span class="value text-red" id="valExpense">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 — CÓMO FUNCIONA -->
+    <section id="funcionamiento" class="how-it-works section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Operación fluida en <span class="text-red">3 pasos</span></h2>
+                <p class="section-subtitle">No requieres instalar apps pesadas ni pasar por capacitaciones difíciles. Todo fluye en tu día a día.</p>
+            </div>
+
+            <div class="steps-timeline">
+                <div class="step-card scroll-reveal">
+                    <div class="step-number">01</div>
+                    <h3>Agrega a tus contactos</h3>
+                    <p>Guarda el número de tu asistente inteligente Admin JR directamente en tu teléfono móvil.</p>
+                </div>
+                <div class="step-card scroll-reveal">
+                    <div class="step-number">02</div>
+                    <h3>Envía mensajes naturales</h3>
+                    <p>Registra gastos o ventas tal como se lo dirías a un socio. Sin formatos rígidos ni códigos.</p>
+                </div>
+                <div class="step-card scroll-reveal">
+                    <div class="step-number">03</div>
+                    <h3>Recibe reportes automáticos</h3>
+                    <p>Solicita balances en texto o accede al panel web para ver gráficos de rendimiento financiero.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <div class="spotlight-boundary end"></div>
+    </div>
+
+    <!-- 06 — JOURNEY DEL CLIENTE -->
+    <section id="journey" class="journey-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">El camino hacia la <span class="text-red">madurez digital</span></h2>
+                <p class="section-subtitle">Identifica la etapa de tu negocio y descubre qué herramientas del ecosistema necesitas hoy para crecer.</p>
+            </div>
+
+            <div class="journey-wrapper scroll-reveal">
+                <!-- Selector de Etapas -->
+                <div class="journey-tabs">
+                    <button class="journey-tab active" data-stage="0">01. Presencia</button>
+                    <button class="journey-tab" data-stage="1">02. Operación</button>
+                    <button class="journey-tab" data-stage="2">03. Escalamiento</button>
+                </div>
+
+                <!-- Contenido de las Etapas -->
+                <div class="journey-content-box" id="journeyContentBox">
+                    <div class="journey-content-slide active">
+                        <div class="journey-info">
+                            <h3 class="journey-content-title">Fase 1: Presencia Digital</h3>
+                            <p class="journey-content-desc">
+                                Para los negocios que inician y necesitan darse a conocer. Es el momento de crear tus primeras tarjetas inteligentes de presentación NFC y construir una identidad en internet limpia y profesional.
+                            </p>
+                            <div class="journey-meta">
+                                <strong>Herramientas clave:</strong> SpaceCard App & Web básicas.
+                            </div>
+                        </div>
+                        <div class="journey-visual text-center">
+                            <div class="avatar-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>Visibilidad inicial física y digital.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 — JMTECH.CODIGO (CON BLOQUE DE CÓDIGO JSON MOCKUP) -->
+    <section id="jmtech" class="jmtech-section section-padding">
+        <div class="container">
+            <div class="jmtech-card scroll-reveal">
+                <div class="jmtech-grid grid-2">
+                    <div class="jmtech-info">
+                        <div class="jmtech-brand">
+                            <!-- SVG del logotipo de JMtech Solutions en color blanco -->
+                            <svg class="jmtech-logo" viewBox="0 0 42 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_jmtech)">
+                                    <path d="M12.9477 0.0162006V29.1492C12.9477 29.2162 12.9477 29.282 12.9445 29.349C12.9467 29.4376 12.9477 29.5261 12.9477 29.6158C12.9477 31.4065 12.4799 33.0849 11.661 34.5332C11.661 34.5354 11.6589 34.5375 11.6568 34.5408C11.1327 35.4653 10.4655 36.2958 9.68586 37H0C0.779664 36.2958 1.44689 35.4653 1.9709 34.5408C1.97303 34.5375 1.97409 34.5354 1.97515 34.5332C2.79406 33.0849 3.26186 31.4065 3.26186 29.6158H3.27247C3.28307 29.4613 3.28838 29.3058 3.28838 29.1492V9.83484H0V0H12.7441C12.8119 0 12.8798 0.0054002 12.9477 0.0162006Z" fill="white"/>
+                                    <path d="M27.4741 29.1492C27.4741 29.2162 27.4741 29.282 27.4709 29.349C27.473 29.4376 27.4741 29.5261 27.4741 29.6158C27.4741 31.4065 27.0063 33.0849 26.1874 34.5332C26.1874 34.5354 26.1853 34.5375 26.1831 34.5408C25.6591 35.4653 24.9919 36.2958 24.2122 37H14.5264C15.306 36.2958 15.9733 35.4653 16.4973 34.5408C16.4994 34.5375 16.5005 34.5354 16.5015 34.5332C17.3204 33.0849 17.7882 31.4065 17.7882 29.6158H17.7988C17.8094 29.4613 17.8147 29.3058 17.8147 29.1492V0H27.4741V29.1492Z" fill="white"/>
+                                    <path d="M42.0005 29.1492C42.0005 29.2162 42.0005 29.282 41.9973 29.349C41.9994 29.4376 42.0005 29.5261 42.0005 29.6158C42.0005 31.4065 41.5327 33.0849 40.7137 34.5332C40.7137 34.5354 40.7116 34.5375 40.7095 34.5408C40.1855 35.4653 39.5183 36.2958 38.7386 37H29.0527C29.8324 36.2958 30.4996 35.4653 31.0236 34.5408C31.0258 34.5375 31.0268 34.5354 31.0279 34.5332C31.8468 33.0849 32.3146 31.4065 32.3146 29.6158H32.3252C32.3358 29.4613 32.3411 29.3058 32.3411 29.1492V0H42.0005V29.1492Z" fill="white"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_jmtech">
+                                        <rect width="42" height="37" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                            <span class="jmtech-brand-name">JMTECH</span>
+                        </div>
+                        <h2 class="section-title">¿Necesitas una solución a medida?</h2>
+                        <p class="jmtech-desc">
+                            Si las herramientas del ecosistema no cubren el flujo exacto de tu empresa, el equipo de JMTECH diseña y construye el software a la medida de tus necesidades operativas.
+                        </p>
+                        <p class="jmtech-services">
+                            Desarrollo Web &bull; Aplicaciones Móviles &bull; Automatizaciones de Flujos &bull; Agentes de IA &bull; Consultoría de Sistemas
+                        </p>
+                        <a href="https://wa.me/message/JMTECH" class="btn btn-outline btn-white">Hablar con el equipo</a>
+                    </div>
+                    
+                    <!-- Panel de código JSON al estilo editor premium -->
+                    <div class="jmtech-code-panel scroll-reveal">
+                        <div class="code-panel-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="panel-filename">project_config.json</span>
+                        </div>
+                        <pre class="code-panel-body"><code>{
+  <span class="json-key">"cliente"</span>: <span class="json-val">"Tu Negocio Digital"</span>,
+  <span class="json-key">"servicios"</span>: [
+    <span class="json-val">"Desarrollo Web"</span>,
+    <span class="json-val">"Automatización de procesos"</span>,
+    <span class="json-val">"Agentes IA personalizados"</span>
+  ],
+  <span class="json-key">"arquitectura"</span>: <span class="json-val">"JMTECH Cloud Stack"</span>,
+  <span class="json-key">"estado"</span>: <span class="json-val">"Construyendo soluciones"</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 08 — COMUNIDAD + AFILIADOS -->
+    <section id="comunidad" class="community-section section-padding">
+        <div class="container grid-2-align">
+            <div class="community-text scroll-reveal">
+                <div class="community-tag">AVASPACE PARTNERS</div>
+                <h2 class="section-title">Crece con Avaspace.<br><span class="text-red">No solo como cliente.</span></h2>
+                <p class="community-description">
+                    ¿Te gustan nuestras soluciones? Compártelas con otros dueños de negocios y obtén una comisión recurrente por cada cliente que se una a cualquiera de las herramientas de nuestro ecosistema.
+                </p>
+                <a href="#contacto-partner" class="btn btn-outline btn-partner-modal">Quiero ser Partner</a>
+            </div>
+            <div class="community-card scroll-reveal">
+                <div class="commission-badge">20% Recurrente</div>
+                <h3>Programa de Afiliados</h3>
+                <p>Recibe comisiones mensuales constantes de por vida mientras el usuario referido continúe con su plan activo en Admin JR o SpaceCard.</p>
+                <div class="partner-perks">
+                    <div class="perk"><span class="perk-bullet">&bull;</span> Pagos puntuales directos a tu banco</div>
+                    <div class="perk"><span class="perk-bullet">&bull;</span> Enlaces de rastreo personalizados</div>
+                    <div class="perk"><span class="perk-bullet">&bull;</span> Material de marketing y banners listos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Partner -->
+    <div class="modal" id="partnerModal">
+        <div class="modal-content">
+            <button class="modal-close" id="partnerModalClose">&times;</button>
+            <h3 class="modal-title">Postúlate como Partner</h3>
+            <p class="modal-subtitle">Cuéntanos un poco sobre ti para generar tu acceso de afiliado de Avaspace.</p>
+            <form id="partnerForm" class="modal-form">
+                <input type="text" placeholder="Tu nombre completo" required class="form-input">
+                <input type="email" placeholder="Tu correo electrónico" required class="form-input">
+                <textarea placeholder="¿Cómo planeas promocionar Avaspace? (Opcional)" class="form-input form-textarea"></textarea>
+                <button type="submit" class="btn btn-primary btn-block">Enviar postulación</button>
+            </form>
+            <p class="modal-success-msg" id="partnerSuccessMsg">¡Postulación recibida! Nuestro equipo se pondrá en contacto pronto.</p>
+        </div>
+    </div>
+
+    <!-- 09 — TABLA DE PRECIOS -->
+    <section id="precios" class="pricing-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Acceso Completo y <span class="text-red">Sin Límites</span></h2>
+                <p class="section-subtitle">Toma el control absoluto de tus finanzas directamente en WhatsApp hoy mismo.</p>
+                <div class="billing-switcher">
+                    <span id="billing-monthly" class="active">Mensual</span>
+                    <button class="switcher-btn" id="billingSwitcher" aria-label="Cambiar facturación"></button>
+                    <span id="billing-annual">Anual (Ahorra 20%)</span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Plan Único Premium -->
+                <div class="pricing-card featured scroll-reveal">
+                    <div class="card-badge">ACCESO TOTAL</div>
+                    <h3>Plan Completo</h3>
+                    <p class="card-desc">Para dueños de negocios y empresas que requieren control absoluto y reportes detallados en tiempo real.</p>
+                    <div class="price-box">
+                        <span class="price-currency">$</span>
+                        <span class="price-value" id="pricePremium">129</span>
+                        <span class="price-period">/mes</span>
+                    </div>
+                    <ul class="features-list">
+                         <li>&bull; Registros y movimientos mensuales ilimitados</li>
+                         <li>&bull; Reportes financieros y gráficos en tiempo real</li>
+                         <li>&bull; Alertas automáticas y recordatorios inteligentes</li>
+                         <li>&bull; Exportación rápida de datos a Excel y PDF</li>
+                         <li>&bull; Soporte técnico de alta prioridad vía WhatsApp</li>
+                    </ul>
+                    <a href="https://node.avaspaceio.com" class="btn btn-primary btn-block">Empezar a usar Admin JR</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 — CTA FINAL -->
+    <section class="final-cta-section">
+        <div class="container">
+            <div class="final-cta-card scroll-reveal">
+                <h2 class="final-cta-title">¿LISTO PARA DIGITALIZAR<br>TU NEGOCIO?</h2>
+                <p class="final-cta-subtitle">Únete a cientos de dueños de negocios que ya operan con mayor orden y simplicidad.</p>
+                <div class="final-cta-actions">
+                    <a href="https://node.avaspaceio.com" class="btn btn-white-solid">Empezar con Admin JR</a>
+                    <a href="https://wa.me/message/JMTECH" class="btn btn-white-outline">Hablar con JMTECH</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11 — PREGUNTAS FRECUENTES (FAQ & OPTIMIZACIÓN SEO / CHATBOTS) -->
+    <section id="faq" class="faq-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Preguntas<br><span class="text-red">Frecuentes</span></h2>
+                <p class="section-subtitle">Resolvemos tus dudas sobre el ecosistema Avaspace, registro financiero automatizado y desarrollo a medida.</p>
+            </div>
+            
+            <div class="faq-grid scroll-reveal">
+                <details class="faq-item">
+                    <summary class="faq-question">¿Qué es Avaspace y cómo ayuda a digitalizar mi negocio?</summary>
+                    <div class="faq-answer">
+                        <p><strong>Avaspace</strong> es un holding y ecosistema tecnológico global que simplifica la digitalización para microempresarios, PyMEs y dueños de negocios reales. No ofrecemos soluciones genéricas; construimos y distribuimos herramientas prácticas de alta conversión que optimizan tu administración diaria, como el asistente de registro financiero en WhatsApp <strong>Admin JR</strong>, tarjetas de presentación inteligentes <strong>SpaceCard NFC</strong>, y servicios de ingeniería a la medida por medio de <strong>JMTECH</strong>.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">¿Cómo funciona el asistente de registro financiero Admin JR en WhatsApp?</summary>
+                    <div class="faq-answer">
+                        <p><strong>Admin JR</strong> (desarrollado por la suite de <strong>Agentes.io</strong> de Avaspace) es un agente inteligente que funciona directamente dentro de tu aplicación de WhatsApp. Te permite registrar ingresos, egresos y ventas simplemente enviando un mensaje de texto o nota de voz. El bot analiza el texto usando inteligencia artificial, clasifica el movimiento y actualiza en tiempo real tu dashboard financiero sin que tengas que abrir hojas de cálculo complejas.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">¿Qué diferencia a JMTECH de otras agencias de software?</summary>
+                    <div class="faq-answer">
+                        <p><strong>JMTECH</strong> (JM Technology Solutions) es el brazo técnico y fábrica de código oficial de Avaspace. Se especializa en el desarrollo de software a medida de alto rendimiento, incluyendo sistemas ERP, integraciones complejas de bases de datos, APIs de automatización y aplicaciones móviles robustas. JMTECH destaca por crear software escalable basado en necesidades reales de mercado, utilizando metodologías ágiles y las tecnologías web más avanzadas para garantizar un rendimiento óptimo y una experiencia de usuario sobresaliente.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">¿Qué son las tarjetas de presentación digitales de SpaceCard?</summary>
+                    <div class="faq-answer">
+                        <p><strong>SpaceCard</strong> es la herramienta de presencia física y digital de Avaspace. Permite crear portafolios interactivos y tarjetas de presentación inteligentes integrando tecnología <strong>NFC</strong>. Con solo acercar la tarjeta a un smartphone, el cliente puede acceder a tu información de contacto, catálogo de productos y enlaces de pago en segundos, eliminando la necesidad de imprimir tarjetas de papel tradicionales.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">¿Cómo garantizan la seguridad de mis datos de registro y financieros?</summary>
+                    <div class="faq-answer">
+                        <p>En el ecosistema Avaspace, la privacidad y seguridad son fundamentales. Todos los datos que ingresas a través de <strong>Admin JR</strong> en WhatsApp y las plataformas SaaS están encriptados en tránsito y en reposo mediante protocolos de nivel bancario. Además, no compartimos tu información financiera con terceros y realizamos respaldos automáticos diarios en servidores seguros y aislados de JMTECH para asegurar que nunca pierdas tu historial.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 — FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo logo-footer" aria-label="Avaspace Inicio Footer">
+                    <!-- Logotipo SVG Oficial Inline con viewBox recortado (280 820 1340 250) -->
+                    <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="280 820 1340 250">
+                        <g>
+                            <path d="M425.56,1010.75h-73.96l-12.45,25.1h-39.97l69.42-132.66h39.97l69.42,132.66h-39.97l-12.45-25.1ZM364.44,984.88h48.47l-24.14-48.86-24.33,48.86Z"/>
+                            <path d="M559.53,1035.86h-41.71l-67.1-132.66h39.97l48.28,99.84,48.18-99.84h39.97l-67.59,132.66Z"/>
+                            <path d="M726.24,1010.75h-73.96l-12.45,25.1h-39.97l69.42-132.66h39.97l69.42,132.66h-39.97l-12.45-25.1ZM665.12,984.88h48.47l-24.14-48.86-24.33,48.86Z"/>
+                            <path d="M1131.2,948.48c0,6.63-.97,12.73-2.9,18.3s-5.04,10.36-9.32,14.39c-4.28,4.02-9.83,7.16-16.66,9.41-6.82,2.25-15.13,3.38-24.91,3.38h-59.48v41.9h-35.82v-132.66h95.3c9.78,0,18.09,1.11,24.91,3.33,6.82,2.22,12.37,5.34,16.66,9.37,4.28,4.02,7.39,8.8,9.32,14.34s2.9,11.62,2.9,18.25ZM1094.99,949.06c0-3.09-.43-5.75-1.3-7.97-.87-2.22-2.3-4.04-4.3-5.45-2-1.41-4.6-2.46-7.82-3.14-3.22-.68-7.18-1.01-11.87-1.01h-51.75v34.18h51.75c4.7,0,8.66-.27,11.87-.82,3.22-.55,5.83-1.48,7.82-2.8,1.99-1.32,3.43-3.04,4.3-5.17.87-2.12,1.3-4.73,1.3-7.82Z"/>
+                            <path d="M1252.84,1010.75h-73.96l-12.45,25.1h-39.97l69.42-132.66h39.97l69.42,132.66h-39.97l-12.45-25.1ZM1191.72,984.88h48.47l-24.14-48.86-24.33,48.86Z"/>
+                            <path d="M1443.61,1031.99c-4.7,1.55-9.56,2.88-14.58,4.01-5.02,1.12-10.32,1.98-15.88,2.56-5.57.58-11.54.87-17.91.87-13.52,0-25.96-1.45-37.32-4.35-11.36-2.9-21.15-7.26-29.35-13.08-8.21-5.83-14.6-13.1-19.17-21.82-4.57-8.72-6.85-18.91-6.85-30.56s2.28-21.83,6.85-30.56c4.57-8.72,10.96-15.99,19.17-21.82,8.21-5.83,17.99-10.19,29.35-13.08,11.36-2.9,23.8-4.35,37.32-4.35,6.37,0,12.34.29,17.91.87,5.57.58,10.86,1.43,15.88,2.56,5.02,1.13,9.88,2.46,14.58,4.01,4.7,1.54,9.37,3.28,14,5.21v32.25c-3.67-1.99-7.53-3.97-11.59-5.94-4.05-1.96-8.53-3.73-13.42-5.31-4.89-1.58-10.27-2.86-16.12-3.86-5.86-1-12.45-1.5-19.79-1.5-11.26,0-20.61,1.16-28.05,3.48-7.44,2.32-13.37,5.41-17.81,9.27s-7.56,8.29-9.37,13.28c-1.8,4.99-2.7,10.15-2.7,15.5,0,3.54.39,7.03,1.16,10.48.77,3.44,2.06,6.7,3.86,9.75,1.8,3.06,4.15,5.88,7.05,8.45,2.9,2.57,6.5,4.8,10.81,6.66,4.31,1.87,9.35,3.33,15.11,4.39,5.76,1.06,12.41,1.59,19.94,1.59s13.93-.47,19.79-1.4c5.86-.93,11.23-2.17,16.12-3.72,4.89-1.54,9.37-3.3,13.42-5.26,4.06-1.96,7.92-3.97,11.59-6.03v32.25c-4.63,1.93-9.3,3.67-14,5.21Z"/>
+                            <path d="M1485.17,1035.86v-132.66h134.3v28.29h-97.52v21.92h92.5v28.29h-92.5v25.88h98.87v28.29h-135.66Z"/>
+                        </g>
+                        <g>
+                            <path class="cls-2" d="M940.89,858.05v-30.37s-20.99,10.49-20.99,10.49c.14,14.31-.87,23.04-1.13,25.05h0c-1.76,21.26-14.33,39.98-33.67,49.65l-36.96,18.48,70.84,35.42v43.77s-92.49,46.25-92.49,46.25c0-.08.02-.16.03-.25-.3,2.37-1.26,11.13-1.09,25.26l115.46-57.73v-70.84s-43.81-21.9-43.81-21.9c27.09-14.53,43.81-42.39,43.81-73.28Z"/>
+                            <path class="cls-1" d="M826.52,1056.54c1.84-21.16,14.37-39.77,33.64-49.41l36.95-18.48-70.84-35.42v-43.77s92.49-46.25,92.49-46.25c.26-2.01,1.27-10.73,1.13-25.05l-115.52,57.76v70.84s43.81,21.9,43.81,21.9c-27.09,14.53-43.81,42.39-43.81,73.28v30.37s21.05-10.52,21.05-10.52c-.16-14.13.79-22.89,1.09-25.26Z"/>
+                        </g>
+                    </svg>
+                </a>
+                <p class="footer-about">Ecosistema tecnológico de JMTECH para la digitalización y automatización de dueños de negocios y empresas reales.</p>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Ecosistema</h4>
+                <a href="#spotlight">Agentes.io</a>
+                <a href="#productos">SpaceCard App</a>
+                <a href="#jmtech">JMTECH</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Comunidad</h4>
+                <a href="#comunidad">Partners</a>
+                <a href="#comunidad">Afiliados</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Contacto</h4>
+                <a href="https://instagram.com/avaspace.io" target="_blank" rel="noopener">Instagram: @avaspace.io</a>
+                <a href="mailto:hola@avaspace.io">hola@avaspace.io</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Avaspace. Todos los derechos reservados. Desarrollado e impulsado por JMTECH.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores y entornos
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+*~
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.temp
+*.cache
+
+# Dependencias (si usas npm, bower, etc.)
+node_modules/
+bower_components/
+jspm_packages/
+
+# Archivos generados por build
+dist/
+build/
+out/
+*.min.js
+*.min.css
+
+# Variables de entorno / secretos
+.env
+.env.local
+.env.*.local
+
+# Archivos de cobertura de tests
+coverage/
+.nyc_output/
+
+# Archivos de paquetes comprimidos
+*.zip
+*.tar.gz
+*.rar
+
+# Archivos de configuración específicos del IDE
+.project
+.classpath
+.settings/
