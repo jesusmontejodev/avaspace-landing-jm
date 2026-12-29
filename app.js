@@ -1,7 +1,7 @@
 /*
 - Qué hace el archivo: Interacciones de la landing general de Avaspace: menú móvil, encabezado al hacer scroll,
   animaciones de entrada y aviso en los links de las landings que aún no están publicadas.
-- Fecha de última modificación: 15 de diciembre de 2026
+- Fecha de última modificación: 28 de diciembre de 2026
 - Nombre del autor: Claude (Anthropic) para Avaspace
 */
 
@@ -18,6 +18,35 @@ document.documentElement.classList.remove('no-js');
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    // Sección actual: marca el enlace y desliza la línea roja debajo de él
+    const links = [...document.querySelectorAll('#navLinks a')];
+    const line = document.getElementById('navLine');
+    const sections = [...document.querySelectorAll('main > section')];
+    let current;
+    const markSection = () => {
+        const limit = window.innerHeight * 0.4;
+        const section = sections.filter((s) => s.getBoundingClientRect().top <= limit).pop();
+        const active = links.find((a) => section && a.hash === '#' + section.id);
+        if (active === current) return;
+        current = active;
+        links.forEach((a) => {
+            a.classList.toggle('active', a === active);
+            if (a === active) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+        placeLine();
+    };
+    const placeLine = () => {
+        line.style.opacity = current ? '1' : '0';
+        if (!current) return;
+        line.style.width = (current.offsetWidth - 32) + 'px';
+        line.style.transform = 'translateX(' + (current.offsetLeft + 16) + 'px)';
+    };
+    markSection();
+    window.addEventListener('scroll', markSection, { passive: true });
+    window.addEventListener('resize', () => { markSection(); placeLine(); });
+    if (document.fonts) document.fonts.ready.then(placeLine);
+
     // Menú móvil
     const setMenu = (open) => {
         nav.classList.toggle('open', open);
@@ -28,6 +57,7 @@ document.documentElement.classList.remove('no-js');
     toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
     nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) setMenu(false); });
 
     // Animaciones de entrada
     const items = document.querySelectorAll('.reveal');

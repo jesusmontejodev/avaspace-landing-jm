@@ -1,7 +1,7 @@
 <!--
 - Qué hace el archivo: Landing general de Avaspace: vistazo al ecosistema y a sus tres universos (Solutions, Tech y Tools),
   con un botón hacia la landing de cada uno.
-- Fecha de última modificación: 15 de diciembre de 2026
+- Fecha de última modificación: 29 de diciembre de 2026
 - Nombre del autor: Claude (Anthropic) para Avaspace
 -->
 <!DOCTYPE html>
@@ -52,10 +52,13 @@
                 <img src="assets/logos/avaspace-marca.svg" alt="Avaspace" width="168" height="31">
             </a>
             <nav class="nav" id="nav" aria-label="Principal">
-                <a href="#ecosistema">Ecosistema</a>
-                <a href="#solutions">Solutions</a>
-                <a href="#tech">Tech</a>
-                <a href="#tools">Tools</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#ecosistema">Ecosistema</a>
+                    <a href="#solutions">Solutions</a>
+                    <a href="#tech">Tech</a>
+                    <a href="#tools">Tools</a>
+                    <span class="nav-line" id="navLine" aria-hidden="true"></span>
+                </div>
                 <a href="#empezar" class="nav-cta">Empezar</a>
             </nav>
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
@@ -66,7 +69,7 @@
 
     <main>
 
-        <!-- 00 — PORTADA con los tres logos orbitando en 3D -->
+        <!-- 00 — PORTADA: portal de luz que muestra el logo 3D de cada universo -->
         <section class="hero" id="inicio">
             <div class="container hero-grid">
                 <div class="hero-copy">
@@ -81,33 +84,18 @@
                     </div>
                 </div>
 
-                <div class="orbit-stage" id="orbitStage" aria-label="Los tres universos de Avaspace">
-                    <div class="orbit-tilt" id="orbitTilt">
-                        <div class="orbit">
-                            <a href="#solutions" class="orbit-item" style="--a: 0deg">
-                                <span class="orbit-face">
-                                    <span class="tile tile-solutions"><img src="assets/logos/solutions-sin-fondo.png" alt="Avaspace Solutions"></span>
-                                    <span class="tile-name">Solutions</span>
-                                </span>
-                            </a>
-                            <a href="#tech" class="orbit-item" style="--a: 120deg">
-                                <span class="orbit-face">
-                                    <span class="tile tile-tech"><img src="assets/logos/tech-cuadro.png" alt="Avaspace Tech"></span>
-                                    <span class="tile-name">Tech</span>
-                                </span>
-                            </a>
-                            <a href="#tools" class="orbit-item" style="--a: 240deg">
-                                <span class="orbit-face">
-                                    <span class="tile tile-tools"><img src="assets/logos/tools.jpg" alt="Avaspace Tools"></span>
-                                    <span class="tile-name">Tools</span>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="orbit-ring" aria-hidden="true"></div>
-                        <!-- La S roja de Avaspace: el origen fijo que une a los tres universos -->
-                        <div class="orbit-core" aria-hidden="true"><img src="assets/logos/s-roja.svg" alt=""></div>
+                <div class="portal">
+                    <div class="portal-stage">
+                        <img src="assets/portal/portal-solutions.webp" alt="Los logos de Avaspace Solutions, Tech y Tools en 3D, uno tras otro, dentro de un aro de luz" width="1200" height="1120">
+                        <img class="portal-tech" src="assets/portal/portal-tech.webp" alt="" width="1200" height="1120">
+                        <img class="portal-tools" src="assets/portal/portal-tools.webp" alt="" width="1200" height="1120">
+                        <svg class="portal-spark" viewBox="0 0 100 93.33" aria-hidden="true"><path pathLength="100" d="M66.33 65.23L69.06 63.37L71.58 61.22L73.86 58.82L75.88 56.19L77.60 53.36L79.02 50.36L80.10 47.22L80.84 43.97L81.23 40.66L81.25 37.32L80.91 34.00L80.22 30.72L79.17 27.53L77.77 24.46L76.04 21.56L74.01 18.85L71.68 16.38L69.10 14.17L66.28 12.25L63.27 10.65L60.10 9.38L56.80 8.46L53.42 7.90L50.00 7.72L46.58 7.90L43.20 8.46L39.90 9.38L36.73 10.65L33.72 12.25L30.90 14.17L28.32 16.38L25.99 18.85L23.96 21.56L22.23 24.46L20.83 27.53L19.78 30.72L19.09 34.00L18.75 37.32L18.77 40.66L19.16 43.97L19.90 47.22L20.98 50.36L22.40 53.36L24.12 56.19L26.14 58.82L28.42 61.22L30.94 63.37L33.67 65.23"/></svg>
                     </div>
-                    <div class="orbit-floor" aria-hidden="true"></div>
+                    <div class="portal-names" role="group" aria-label="Los tres universos de Avaspace">
+                        <a href="#solutions" style="--c: var(--white); --at: 0s">Solutions</a>
+                        <a href="#tech" style="--c: #6F88FF; --at: 4s">Tech</a>
+                        <a href="#tools" style="--c: var(--orange); --at: 8s">Tools</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -141,23 +129,20 @@
 
                 <!-- Diagrama: Avaspace al centro y sus tres universos conectados -->
                 <div class="eco-map reveal">
-                    <div class="eco-root">
-                        <img src="assets/logos/avaspace-marca.svg" alt="Avaspace">
-                    </div>
-                    <svg class="eco-wires" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="wire" d="M150 0 V30 Q150 40 140 40 H60 Q50 40 50 50 V80"/>
-                        <path class="wire" d="M150 0 V80"/>
-                        <path class="wire" d="M150 0 V30 Q150 40 160 40 H240 Q250 40 250 50 V80"/>
-                        <path class="wire wire-flow wire-solutions" d="M150 0 V30 Q150 40 140 40 H60 Q50 40 50 50 V80"/>
-                        <path class="wire wire-flow wire-tech" d="M150 0 V80"/>
-                        <path class="wire wire-flow wire-tools" d="M150 0 V30 Q150 40 160 40 H240 Q250 40 250 50 V80"/>
+                    <img class="eco-root" src="assets/ecosistema/escenario-avaspace.webp" alt="Plataforma negra de Avaspace con la S roja" width="960" height="720" fetchpriority="low" decoding="async">
+                    <svg class="eco-wires" viewBox="0 0 300 240" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="wire" d="M150 0V46Q150 62 144 62H56Q50 62 50 78V240"/>
+                        <path class="wire" d="M150 0V240"/>
+                        <path class="wire" d="M150 0V46Q150 62 156 62H244Q250 62 250 78V240"/>
+                        <path class="wire-flow wire-solutions" pathLength="100" d="M150 0V46Q150 62 144 62H56Q50 62 50 78V240"/>
+                        <path class="wire-flow wire-tech" pathLength="100" d="M150 0V240"/>
+                        <path class="wire-flow wire-tools" pathLength="100" d="M150 0V46Q150 62 156 62H244Q250 62 250 78V240"/>
                     </svg>
                     <div class="eco-branches">
                         <a href="#solutions" class="branch branch-solutions">
-                            <span class="branch-num">01</span>
-                            <img src="assets/logos/solutions-sin-fondo.png" alt="" class="branch-logo">
+                            <img class="branch-stage" src="assets/ecosistema/escenario-solutions.webp" alt="Cubo negro con el globo blanco de Avaspace Solutions sobre un pedestal negro" width="800" height="820" fetchpriority="low" decoding="async">
                             <h3>Avaspace Solutions</h3>
-                            <p class="branch-sub">Software propio</p>
+                            <p class="branch-sub">Software listo para usar</p>
                             <ul class="branch-list">
                                 <li><i style="--c: var(--admin)"></i>Avaspace Admin</li>
                                 <li><i style="--c: var(--broker)"></i>Avaspace Broker</li>
@@ -166,24 +151,22 @@
                             <span class="branch-go">Ver universo →</span>
                         </a>
                         <a href="#tech" class="branch branch-tech">
-                            <span class="branch-num">02</span>
-                            <img src="assets/logos/tech-cuadro.png" alt="" class="branch-logo branch-logo-free">
+                            <img class="branch-stage" src="assets/ecosistema/escenario-tech.webp" alt="Cubo azul con la S plateada de Avaspace Tech sobre un pedestal azul" width="800" height="820" fetchpriority="low" decoding="async">
                             <h3>Avaspace Tech</h3>
                             <p class="branch-sub">Tecnología a la medida</p>
                             <ul class="branch-list">
-                                <li><i style="--c: var(--silver)"></i>Desarrollo a la medida</li>
-                                <li><i style="--c: var(--silver)"></i>Servicios tecnológicos</li>
+                                <li><i style="--c: var(--tech-blue)"></i>Desarrollo a la medida</li>
+                                <li><i style="--c: var(--tech-blue)"></i>Servicios tecnológicos</li>
                             </ul>
                             <span class="branch-go">Ver universo →</span>
                         </a>
                         <a href="#tools" class="branch branch-tools">
-                            <span class="branch-num">03</span>
-                            <img src="assets/logos/tools.jpg" alt="" class="branch-logo">
+                            <img class="branch-stage" src="assets/ecosistema/escenario-tools.webp" alt="Cubo naranja con el engrane negro de Avaspace Tools sobre un pedestal naranja" width="800" height="820" fetchpriority="low" decoding="async">
                             <h3>Avaspace Tools</h3>
                             <p class="branch-sub">Herramientas inteligentes · NFC</p>
                             <ul class="branch-list">
-                                <li><i style="--c: var(--deep-black)"></i>Avaspace Card</li>
-                                <li><i style="--c: var(--deep-black)"></i>SpaceBand</li>
+                                <li><i style="--c: var(--orange)"></i>Avaspace Card</li>
+                                <li><i style="--c: var(--orange)"></i>SpaceBand</li>
                                 <li class="next">+ Próximas herramientas</li>
                             </ul>
                             <span class="branch-go">Ver universo →</span>
@@ -198,32 +181,38 @@
         <section class="universe universe-solutions" id="solutions">
             <div class="container universe-grid">
                 <div class="universe-copy reveal">
+                    <img class="solutions-logo" src="assets/logos/solutions-sin-fondo.png" alt="Logotipo de Avaspace Solutions">
                     <p class="label">02 — Avaspace Solutions</p>
-                    <h2 class="display">Software propio,<br>listo para usar.</h2>
+                    <h2 class="display">Software<br>listo para usar.</h2>
                     <p class="body-lg">Creamos y operamos nuestros propios productos para que negocios y profesionales trabajen con más orden desde el primer día, sin desarrollos largos ni complicaciones.</p>
                     <a href="#" class="btn btn-light" data-pending data-name="Avaspace Solutions">Conoce Avaspace Solutions →</a>
                 </div>
                 <div class="universe-visual solutions-visual reveal">
-                    <img class="solutions-logo" src="assets/logos/solutions-sin-fondo.png" alt="Logotipo de Avaspace Solutions">
-                    <!-- Accesos directos a las apps de Avaspace Admin y Avaspace Broker -->
-                    <ul class="ulist">
+                    <!-- Accesos directos a las apps: cada celular abre la suya -->
+                    <ul class="apps">
                         <li>
-                            <a href="https://node.avaspaceio.com/" target="_blank" rel="noopener" class="ulist-item ulist-admin">
-                                <span class="ulist-logo"><img src="assets/logos/avaspace-admin.png" alt="Logotipo de Avaspace Admin" width="48" height="48"></span>
-                                <span class="ulist-text">
-                                    <span class="ulist-name">Avaspace Admin</span>
-                                    <span class="ulist-kind">Finanzas de tu negocio en WhatsApp</span>
-                                    <span class="ulist-go">Abrir app <span aria-hidden="true">→</span></span>
+                            <a href="https://node.avaspaceio.com/" target="_blank" rel="noopener" class="app app-admin">
+                                <img class="app-phone" src="assets/productos/celular-admin.webp" alt="Celular con la página de Avaspace Admin" width="573" height="1054" fetchpriority="low" decoding="async">
+                                <span class="app-info">
+                                    <img class="app-logo" src="assets/logos/avaspace-admin.png" alt="" width="44" height="44">
+                                    <span class="app-text">
+                                        <span class="app-name">Avaspace Admin</span>
+                                        <span class="app-kind">Finanzas de tu negocio en WhatsApp</span>
+                                    </span>
+                                    <span class="app-go">Abrir app <span aria-hidden="true">→</span></span>
                                 </span>
                             </a>
                         </li>
                         <li>
-                            <a href="https://spacebroker.avaspaceio.com/" target="_blank" rel="noopener" class="ulist-item ulist-broker">
-                                <span class="ulist-logo"><img src="assets/logos/avaspace-broker.png" alt="Logotipo de Avaspace Broker" width="48" height="48"></span>
-                                <span class="ulist-text">
-                                    <span class="ulist-name">Avaspace Broker</span>
-                                    <span class="ulist-kind">Ventas inmobiliarias en un solo lugar</span>
-                                    <span class="ulist-go">Abrir app <span aria-hidden="true">→</span></span>
+                            <a href="https://spacebroker.avaspaceio.com/" target="_blank" rel="noopener" class="app app-broker">
+                                <img class="app-phone" src="assets/productos/celular-broker.webp" alt="Celular con la página de Avaspace Broker" width="578" height="1055" fetchpriority="low" decoding="async">
+                                <span class="app-info">
+                                    <img class="app-logo" src="assets/logos/avaspace-broker.png" alt="" width="44" height="44">
+                                    <span class="app-text">
+                                        <span class="app-name">Avaspace Broker</span>
+                                        <span class="app-kind">Ventas inmobiliarias en un solo lugar</span>
+                                    </span>
+                                    <span class="app-go">Abrir app <span aria-hidden="true">→</span></span>
                                 </span>
                             </a>
                         </li>
@@ -252,24 +241,24 @@
                 <div class="marquee">
                     <div class="marquee-track">
                         <ul class="marquee-list">
-                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener"><img src="assets/marcas/grupo-empor.png" alt="Grupo Empor" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener"><img src="assets/marcas/inovalab.png" alt="Inovalab" loading="lazy"></a></li>
-                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener"><img src="assets/marcas/attitour.png" alt="Attitour" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener"><img src="assets/marcas/art-on-mayan-stone.png" alt="Art on Mayan Stone" loading="lazy"></a></li>
-                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener"><img src="assets/marcas/grupo-empor.png" alt="Grupo Empor" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener"><img src="assets/marcas/inovalab.png" alt="Inovalab" loading="lazy"></a></li>
-                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener"><img src="assets/marcas/attitour.png" alt="Attitour" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener"><img src="assets/marcas/art-on-mayan-stone.png" alt="Art on Mayan Stone" loading="lazy"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener"><img src="assets/marcas/grupo-empor.png" alt="Grupo Empor" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener"><img src="assets/marcas/inovalab.png" alt="Inovalab" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener"><img src="assets/marcas/attitour.png" alt="Attitour" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener"><img src="assets/marcas/art-on-mayan-stone.png" alt="Art on Mayan Stone" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener"><img src="assets/marcas/grupo-empor.png" alt="Grupo Empor" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener"><img src="assets/marcas/inovalab.png" alt="Inovalab" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener"><img src="assets/marcas/attitour.png" alt="Attitour" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener"><img src="assets/marcas/art-on-mayan-stone.png" alt="Art on Mayan Stone" fetchpriority="low"></a></li>
                         </ul>
                         <ul class="marquee-list" aria-hidden="true">
-                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/grupo-empor.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/inovalab.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/attitour.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/art-on-mayan-stone.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/grupo-empor.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/inovalab.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/attitour.png" alt="" loading="lazy"></a></li>
-                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/art-on-mayan-stone.png" alt="" loading="lazy"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/grupo-empor.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/inovalab.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/attitour.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/art-on-mayan-stone.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://empor.mx/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/grupo-empor.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mid"><a href="https://soyinovalab.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/inovalab.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-wide"><a href="https://attitour.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/attitour.png" alt="" fetchpriority="low"></a></li>
+                            <li class="brand-slot brand-mayan"><a href="https://www.artonmayanstone.com/en/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/marcas/art-on-mayan-stone.png" alt="" fetchpriority="low"></a></li>
                         </ul>
                     </div>
                 </div>
@@ -286,14 +275,25 @@
                     <a href="#" class="btn btn-dark" data-pending data-name="Avaspace Tools">Conoce Avaspace Tools →</a>
                 </div>
                 <div class="universe-visual tools-visual reveal">
-                    <figure class="tools-shot">
-                        <img src="assets/productos/avaspace-card.png" alt="Avaspace Card: tarjeta negra con código QR y chip NFC">
-                        <figcaption>Avaspace Card</figcaption>
-                    </figure>
-                    <figure class="tools-shot">
-                        <img src="assets/productos/spaceband.png" alt="SpaceBand: pulseras de silicón en rojo, negro y blanco con la S de Avaspace">
-                        <figcaption>SpaceBand</figcaption>
-                    </figure>
+                    <div class="maquina-marco">
+                        <div class="maquina" role="img" aria-label="Máquina de garra de Avaspace Tools llena de Avaspace Cards de colores y pulseras SpaceBand; la garra recoge una tras otra">
+                            <img class="cm-fondo" src="assets/productos/maquina/fondo.webp" alt="" fetchpriority="low" decoding="async">
+                            <div class="cm-x">
+                                <div class="cm-cable-zona"><div class="cm-y"><span class="cm-cable"></span></div></div>
+                                <img class="cm-carro" src="assets/productos/maquina/carro.webp" alt="" fetchpriority="low" decoding="async">
+                                <div class="cm-y"><span class="cm-garra cm-garra-atras"></span></div>
+                            </div>
+                            <img class="cm-premio cm-premio-1" src="assets/productos/maquina/premio-1.webp" alt="" fetchpriority="low" decoding="async">
+                            <img class="cm-premio cm-premio-2" src="assets/productos/maquina/premio-2.webp" alt="" fetchpriority="low" decoding="async">
+                            <img class="cm-premio cm-premio-3" src="assets/productos/maquina/premio-3.webp" alt="" fetchpriority="low" decoding="async">
+                            <img class="cm-frente" src="assets/productos/maquina/frente.webp" alt="" fetchpriority="low" decoding="async">
+                            <div class="cm-x"><div class="cm-y"><span class="cm-garra cm-garra-frente"></span></div></div>
+                            <img class="cm-gabinete" src="assets/productos/maquina/gabinete.webp" alt="" fetchpriority="low" decoding="async">
+                            <img class="cm-pantalla" src="assets/productos/maquina/pantalla-band.webp" alt="" fetchpriority="low" decoding="async">
+                            <img class="cm-boton" src="assets/productos/maquina/boton.webp" alt="" fetchpriority="low" decoding="async">
+                            <img class="cm-palanca" src="assets/productos/maquina/palanca.webp" alt="" fetchpriority="low" decoding="async">
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -307,7 +307,7 @@
                 <div class="compare reveal" role="table" aria-label="Comparativa de los tres universos de Avaspace">
                     <div class="compare-row compare-head" role="row">
                         <span role="columnheader" class="compare-key"></span>
-                        <span role="columnheader" class="uhead uhead-solutions"><img src="assets/logos/solutions-sin-fondo.png" alt=""><b>Solutions</b><small>Software propio</small></span>
+                        <span role="columnheader" class="uhead uhead-solutions"><img src="assets/logos/solutions-sin-fondo.png" alt=""><b>Solutions</b><small>Software listo para usar</small></span>
                         <span role="columnheader" class="uhead uhead-tech"><img src="assets/logos/tech-cuadro.png" alt=""><b>Tech</b><small>A la medida</small></span>
                         <span role="columnheader" class="uhead uhead-tools"><img src="assets/logos/tools.jpg" alt=""><b>Tools</b><small>Físico + digital</small></span>
                     </div>
