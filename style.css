@@ -355,11 +355,12 @@ h1, h2, h3, p, blockquote { margin: 0; }
 }
 .eco-head .display { margin-bottom: 0; }
 
-/* Plataforma de Avaspace conectada por cables a los tres pedestales (renders 3D) */
-.eco-map { display: flex; flex-direction: column; align-items: center; margin-top: -24px; container-type: inline-size; }
+/* Plataforma de Avaspace conectada por cables a las tres pelotas (renders 3D) */
+.eco-map { display: flex; flex-direction: column; align-items: center; position: relative; margin-top: -8px; container-type: inline-size; }
 .eco-root { position: relative; z-index: 2; width: min(420px, 100%); height: auto; }
-/* Los cables pasan por detrás de los pedestales */
-.eco-wires { display: block; width: 100%; height: calc(80px + 23cqw); margin: -44px 0 calc(-6px - 23cqw); overflow: visible; }
+/* Los cables pasan por detrás de las pelotas y llegan hasta su centro */
+.eco-map { --pelota: clamp(150px, 21cqw, 236px); }
+.eco-wires { display: block; width: 100%; height: 200px; margin: -44px 0 -60px; overflow: visible; }
 .wire { fill: none; stroke: #1b1b1d; stroke-width: 6; vector-effect: non-scaling-stroke; }
 .wire-flow { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 93; animation: wire-flow 3.6s linear infinite; vector-effect: non-scaling-stroke; }
 .wire-solutions { stroke: #FF3344; }
@@ -370,7 +371,7 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .eco-branches { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
 .branch { display: flex; flex-direction: column; align-items: center; padding: 0 18px; text-align: center; border-radius: 14px; }
 .branch:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
-.branch-stage { width: calc(100% + 28px); max-width: none; height: auto; margin-bottom: 14px; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.branch-stage { width: var(--pelota); height: auto; margin-bottom: 26px; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
 .branch:hover .branch-stage { transform: translateY(-8px); }
 .branch h3 { font-size: 1.3rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
 .branch-sub { font-size: 15px; color: #4A4A4A; margin: 6px 0 22px; }
@@ -770,9 +771,9 @@ h1, h2, h3, p, blockquote { margin: 0; }
 
     .eco-head { margin-bottom: 40px; }
     .eco-root { width: min(320px, 92%); }
-    .eco-wires { display: none; }
-    .eco-branches { grid-template-columns: 1fr; gap: 48px; margin-top: 8px; }
-    .branch-stage { width: min(340px, 100%); }
+    .eco-wires { position: absolute; inset: 0; height: 100%; margin: 0; }
+    .eco-branches { grid-template-columns: 1fr; gap: 56px; margin-top: 44px; }
+    .eco-map { --pelota: min(200px, 62cqw); }
     .marquee-list { gap: 56px; padding-right: 56px; }
     .brand-slot img { height: 42px; }
     .brand-wide img { height: 30px; }

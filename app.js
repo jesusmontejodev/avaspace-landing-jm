@@ -84,6 +84,39 @@ document.documentElement.classList.remove('no-js');
     window.addEventListener('resize', fade);
     document.addEventListener('focusin', onFocus);
 
+    // Cables del ecosistema: en computadora el trazo está en el HTML; en celular las pelotas van una debajo
+    // de otra y se dibuja un cable que baja por la orilla y entra a cada una
+    const wires = document.querySelector('.eco-wires');
+    const paths = [...wires.querySelectorAll('path')];
+    const original = { box: wires.getAttribute('viewBox'), d: paths.map((p) => p.getAttribute('d')) };
+    const phone = window.matchMedia('(max-width: 760px)');
+    const drawWires = () => {
+        if (!phone.matches) {
+            wires.setAttribute('viewBox', original.box);
+            paths.forEach((p, i) => p.setAttribute('d', original.d[i]));
+            return;
+        }
+        // offset*: medidas sin contar la animación de entrada
+        const map = wires.parentElement;
+        const root3d = map.querySelector('.eco-root');
+        const branches = map.querySelector('.eco-branches');
+        const x = map.offsetWidth / 2, r = 16;
+        const left = Math.max(-7, x - 210); // por la orilla, sin alejarse de las pelotas
+        const start = root3d.offsetTop + root3d.offsetHeight * 0.78;
+        const turn = root3d.offsetTop + root3d.offsetHeight + 14;
+        wires.setAttribute('viewBox', '0 0 ' + map.offsetWidth + ' ' + map.offsetHeight);
+        const lines = [...map.querySelectorAll('.branch')].map((b) => {
+            const ball = b.querySelector('.branch-stage');
+            const y = branches.offsetTop + ball.offsetTop + ball.offsetHeight / 2;
+            return 'M' + x + ' ' + start + 'V' + (turn - r) + 'q0 ' + r + ' ' + -r + ' ' + r + 'H' + (left + r) +
+                'q' + -r + ' 0 ' + -r + ' ' + r + 'V' + (y - r) + 'q0 ' + r + ' ' + r + ' ' + r + 'H' + x;
+        });
+        paths.forEach((p, i) => p.setAttribute('d', lines[i % 3]));
+    };
+    drawWires();
+    new ResizeObserver(drawWires).observe(wires.parentElement);
+    phone.addEventListener('change', drawWires);
+
     // Animaciones de entrada
     const items = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
