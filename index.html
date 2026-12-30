@@ -1,7 +1,7 @@
 <!--
 - Qué hace el archivo: Landing general de Avaspace: vistazo al ecosistema y a sus tres universos (Solutions, Tech y Tools),
   con un botón hacia la landing de cada uno.
-- Fecha de última modificación: 29 de diciembre de 2026
+- Fecha de última modificación: 30 de diciembre de 2026
 - Nombre del autor: Claude (Anthropic) para Avaspace
 -->
 <!DOCTYPE html>
@@ -45,32 +45,30 @@
 </head>
 <body>
 
-    <!-- ENCABEZADO -->
+    <!-- ENCABEZADO: solo el botón flotante; el menú se abre a pantalla completa -->
     <header class="header" id="header">
-        <div class="container header-inner">
-            <a href="#inicio" class="brand" aria-label="Avaspace, inicio">
-                <img src="assets/logos/avaspace-marca.svg" alt="Avaspace" width="168" height="31">
-            </a>
-            <nav class="nav" id="nav" aria-label="Principal">
-                <div class="nav-links" id="navLinks">
-                    <a href="#ecosistema">Ecosistema</a>
-                    <a href="#solutions">Solutions</a>
-                    <a href="#tech">Tech</a>
-                    <a href="#tools">Tools</a>
-                    <span class="nav-line" id="navLine" aria-hidden="true"></span>
-                </div>
-                <a href="#empezar" class="nav-cta">Empezar</a>
-            </nav>
-            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-                <span></span><span></span>
+        <div class="header-bar">
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
             </button>
         </div>
+        <nav class="menu" id="menu" aria-label="Principal">
+            <ul class="menu-links">
+                <li><a href="#ecosistema">Ecosistema</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#tech">Tech</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#empezar">Empezar</a></li>
+            </ul>
+            <p class="menu-foot">@avaspace.io</p>
+        </nav>
     </header>
 
     <main>
 
         <!-- 00 — PORTADA: portal de luz que muestra el logo 3D de cada universo -->
-        <section class="hero" id="inicio">
+        <span class="stack-anchor" id="inicio"></span>
+        <section class="hero stack hero-stack" data-tone="dark">
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="label">Avaspace · Ecosistema tecnológico</p>
@@ -83,25 +81,29 @@
                         <a href="#empezar" class="btn btn-ghost">Elige tu universo</a>
                     </div>
                 </div>
-
-                <div class="portal">
-                    <div class="portal-stage">
-                        <img src="assets/portal/portal-solutions.webp" alt="Los logos de Avaspace Solutions, Tech y Tools en 3D, uno tras otro, dentro de un aro de luz" width="1200" height="1120">
-                        <img class="portal-tech" src="assets/portal/portal-tech.webp" alt="" width="1200" height="1120">
-                        <img class="portal-tools" src="assets/portal/portal-tools.webp" alt="" width="1200" height="1120">
-                        <svg class="portal-spark" viewBox="0 0 100 93.33" aria-hidden="true"><path pathLength="100" d="M66.33 65.23L69.06 63.37L71.58 61.22L73.86 58.82L75.88 56.19L77.60 53.36L79.02 50.36L80.10 47.22L80.84 43.97L81.23 40.66L81.25 37.32L80.91 34.00L80.22 30.72L79.17 27.53L77.77 24.46L76.04 21.56L74.01 18.85L71.68 16.38L69.10 14.17L66.28 12.25L63.27 10.65L60.10 9.38L56.80 8.46L53.42 7.90L50.00 7.72L46.58 7.90L43.20 8.46L39.90 9.38L36.73 10.65L33.72 12.25L30.90 14.17L28.32 16.38L25.99 18.85L23.96 21.56L22.23 24.46L20.83 27.53L19.78 30.72L19.09 34.00L18.75 37.32L18.77 40.66L19.16 43.97L19.90 47.22L20.98 50.36L22.40 53.36L24.12 56.19L26.14 58.82L28.42 61.22L30.94 63.37L33.67 65.23"/></svg>
-                    </div>
-                    <div class="portal-names" role="group" aria-label="Los tres universos de Avaspace">
-                        <a href="#solutions" style="--c: var(--white); --at: 0s">Solutions</a>
-                        <a href="#tech" style="--c: #6F88FF; --at: 4s">Tech</a>
-                        <a href="#tools" style="--c: var(--orange); --at: 8s">Tools</a>
-                    </div>
-                </div>
             </div>
         </section>
 
+        <!-- El portal está parado sobre la franja de los nombres: al bajar sube con ella mientras la portada se queda quieta -->
+        <div class="hero-floor" data-tone="dark">
+            <div class="portal hero-art">
+                <div class="portal-stage">
+                    <img src="assets/portal/portal-solutions.webp" alt="Los logos de Avaspace Solutions, Tech y Tools en 3D, uno tras otro, dentro de un aro de luz" width="1200" height="1120">
+                    <img class="portal-tech" src="assets/portal/portal-tech.webp" alt="" width="1200" height="1120">
+                    <img class="portal-tools" src="assets/portal/portal-tools.webp" alt="" width="1200" height="1120">
+                    <svg class="portal-spark" viewBox="0 0 100 93.33" aria-hidden="true"><path pathLength="100" d="M66.33 65.23L69.06 63.37L71.58 61.22L73.86 58.82L75.88 56.19L77.60 53.36L79.02 50.36L80.10 47.22L80.84 43.97L81.23 40.66L81.25 37.32L80.91 34.00L80.22 30.72L79.17 27.53L77.77 24.46L76.04 21.56L74.01 18.85L71.68 16.38L69.10 14.17L66.28 12.25L63.27 10.65L60.10 9.38L56.80 8.46L53.42 7.90L50.00 7.72L46.58 7.90L43.20 8.46L39.90 9.38L36.73 10.65L33.72 12.25L30.90 14.17L28.32 16.38L25.99 18.85L23.96 21.56L22.23 24.46L20.83 27.53L19.78 30.72L19.09 34.00L18.75 37.32L18.77 40.66L19.16 43.97L19.90 47.22L20.98 50.36L22.40 53.36L24.12 56.19L26.14 58.82L28.42 61.22L30.94 63.37L33.67 65.23"/></svg>
+                </div>
+            </div>
+            <div class="portal-names" role="group" aria-label="Los tres universos de Avaspace">
+                <a href="#solutions" style="--c: var(--white); --at: 0s">Solutions</a>
+                <a href="#tech" style="--c: #6F88FF; --at: 4s">Tech</a>
+                <a href="#tools" style="--c: var(--orange); --at: 8s">Tools</a>
+            </div>
+        </div>
+
         <!-- 01 — QUÉ ES AVASPACE -->
-        <section class="section section-light" id="ecosistema">
+        <span class="stack-anchor" id="ecosistema"></span>
+        <section class="section section-light stack sheet" data-tone="light">
             <div class="container">
                 <div class="eco-head reveal">
                     <div>
@@ -178,7 +180,8 @@
 
         <!-- 02 a 04 — LOS TRES UNIVERSOS (solo concepto; el detalle vive en la landing de cada uno).
              Los href="#" con data-pending se sustituyen por las URLs reales cuando estén publicadas. -->
-        <section class="universe universe-solutions" id="solutions">
+        <span class="stack-anchor" id="solutions"></span>
+        <section class="universe universe-solutions stack sheet" data-tone="dark">
             <div class="container universe-grid">
                 <div class="universe-copy reveal">
                     <img class="solutions-logo" src="assets/logos/solutions-sin-fondo.png" alt="Logotipo de Avaspace Solutions">
@@ -221,7 +224,8 @@
             </div>
         </section>
 
-        <section class="universe universe-tech" id="tech">
+        <span class="stack-anchor" id="tech"></span>
+        <section class="universe universe-tech stack sheet" data-tone="dark">
             <div class="container universe-grid universe-grid-rev">
                 <div class="universe-copy reveal">
                     <p class="label">03 — Avaspace Tech <span class="label-note">· antes JMTech</span></p>
@@ -265,7 +269,8 @@
             </div>
         </section>
 
-        <section class="universe universe-tools" id="tools">
+        <span class="stack-anchor" id="tools"></span>
+        <section class="universe universe-tools stack sheet" data-tone="light">
             <div class="container universe-grid">
                 <div class="universe-copy reveal">
                     <img class="tools-logo" src="assets/logos/tools.jpg" alt="Logotipo de Avaspace Tools: engrane negro con la S">
@@ -299,7 +304,8 @@
         </section>
 
         <!-- 05 — COMPARATIVA DE UNIVERSOS -->
-        <section class="section section-light" id="universos">
+        <span class="stack-anchor" id="universos"></span>
+        <section class="section section-light stack sheet" data-tone="light">
             <div class="container">
                 <p class="label reveal">05 — ¿Cuál es para ti?</p>
                 <h2 class="display reveal">Tres universos.<br>Sin confusión.</h2>
@@ -348,7 +354,7 @@
 
         <!-- 06 — CTA: dirige a cada app / landing del ecosistema.
              Los href="#" se sustituyen por las URLs reales cuando estén publicadas. -->
-        <section class="section section-cta" id="empezar">
+        <section class="section section-cta sheet" id="empezar" data-tone="dark">
             <div class="container">
                 <div class="cta reveal">
                     <h2 class="display cta-title">¿Listo para digitalizar<br>tu negocio?</h2>
@@ -375,7 +381,7 @@
         </section>
 
         <!-- 07 — CIERRE -->
-        <section class="closing">
+        <section class="closing" data-tone="dark">
             <div class="container closing-grid">
                 <img class="closing-s reveal" src="assets/logos/s-roja.svg" alt="">
                 <div>
@@ -393,7 +399,7 @@
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" data-tone="dark">
         <div class="container footer-inner">
             <img src="assets/logos/avaspace-marca.svg" alt="Avaspace" width="140" height="26">
             <span class="label">@avaspace.io</span>

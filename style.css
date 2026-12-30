@@ -1,7 +1,7 @@
 /*
 - Qué hace el archivo: Estilos de la landing general de Avaspace según el Ecosystem & Brand Manual
   (Inter, marca madre negro/blanco/gris y un color por universo).
-- Fecha de última modificación: 29 de diciembre de 2026
+- Fecha de última modificación: 30 de diciembre de 2026
 - Nombre del autor: Claude (Anthropic) para Avaspace
 */
 
@@ -55,7 +55,7 @@ body {
     color: var(--white);
     background: var(--black);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -118,86 +118,134 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .btn-ghost { border: 1px solid rgba(255,255,255,.3); color: var(--white); }
 .btn-ghost:hover { border-color: var(--white); }
 
-/* ---------- Encabezado: cápsula flotante ---------- */
+/* ---------- Encabezado: botón flotante ---------- */
 .header {
     position: fixed;
-    inset: 16px 0 auto 0;
+    inset: 0 0 auto;
     z-index: 50;
-    padding: 0 24px;
     pointer-events: none;
-    transition: top .35s ease;
 }
-.header-inner {
+
+.header-bar {
     position: relative;
-    pointer-events: auto;
-    max-width: 1192px;
-    height: 62px;
-    padding: 0 9px 0 26px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    z-index: 1;
+    display: flex;
     align-items: center;
-    background: rgba(20, 20, 20, 0.82);
-    border: 1px solid var(--line-dark);
-    border-radius: 999px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transition: max-width .45s cubic-bezier(.2, .7, .2, 1), height .35s ease, background .3s ease;
+    justify-content: flex-end;
+    padding: 18px calc(28px + var(--scrollbar, 0px)) 18px 28px;
 }
-.header.scrolled { top: 10px; }
-.header.scrolled .header-inner { max-width: 860px; height: 54px; background: rgba(8, 8, 8, 0.92); }
 
-.brand { justify-self: start; }
-.brand img { height: 24px; width: auto; }
+.menu-toggle,
+.menu {
+    pointer-events: auto;
+}
 
-.nav { display: contents; }
-.nav a:focus-visible, .brand:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
-.nav-links { position: relative; display: flex; align-items: center; height: 100%; }
-.nav-links a {
-    display: flex; align-items: center;
-    height: 40px;
-    padding: 0 16px;
-    border-radius: 999px;
-    font-size: 14px; font-weight: 500;
-    color: #B5B5B5;
-    transition: color .2s ease, background .2s ease;
-}
-.nav-links a:hover { color: var(--white); background: rgba(255, 255, 255, .08); }
-.nav-links a.active { color: var(--white); }
-.nav-line {
-    position: absolute; left: 0; bottom: -1px;
-    width: 0; height: 2px;
-    background: var(--red);
-    opacity: 0;
-    transition: transform .4s cubic-bezier(.2, .7, .2, 1), width .4s cubic-bezier(.2, .7, .2, 1), opacity .25s ease;
-}
-.nav-cta {
-    justify-self: end;
-    padding: 0 22px;
-    height: 42px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 999px;
-    background: var(--white);
-    color: var(--black);
-    font-size: 14px; font-weight: 600;
-    transition: background .2s ease, color .2s ease, height .35s ease;
-}
-.nav-cta:hover { background: var(--red); color: var(--white); }
-.header.scrolled .nav-cta { height: 36px; }
-
+/* Tres rayitas sin fondo: blancas sobre fondos oscuros, negras sobre las secciones claras y la naranja */
 .menu-toggle {
-    display: none;
-    width: 44px; height: 44px;
-    background: none; border: 0; cursor: pointer;
-    flex-direction: column; justify-content: center; align-items: center; gap: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    width: 48px;
+    height: 48px;
+    margin-right: -8px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
 }
-.menu-toggle span { width: 24px; height: 2px; background: var(--white); transition: transform .3s ease; }
-.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
-.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+.on-light:not(.is-open) .menu-toggle {
+    color: var(--black);
+}
+
+.menu-toggle span {
+    width: 32px;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+    transition: transform 0.35s cubic-bezier(.2, .7, .2, 1), opacity 0.2s ease, background 0.2s ease;
+}
+
+/* Abierto: las rayitas forman una X */
+.is-open .menu-toggle span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.is-open .menu-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+.is-open .menu-toggle span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* ---------- Menú a pantalla completa ---------- */
+.menu-open {
+    overflow: hidden;
+}
+
+.menu {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 7vw 40px;
+    overflow-y: auto;
+    /* Rojo Avaspace translúcido. El contraste bajo empareja lo que hay detrás: el rojo se ve
+       casi igual sobre las secciones negras y las claras */
+    background: rgba(208, 3, 21, 0.88);
+    -webkit-backdrop-filter: blur(22px) saturate(200%) contrast(50%);
+    backdrop-filter: blur(22px) saturate(200%) contrast(50%);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.5s cubic-bezier(.2, .7, .2, 1), visibility 0.5s;
+}
+
+.is-open .menu {
+    clip-path: inset(0);
+    visibility: visible;
+}
+
+.menu-links {
+    margin: auto 0;
+    padding: 0;
+}
+
+.menu-links a {
+    display: block;
+    padding: 0.34em 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: clamp(1.9rem, 3.9vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s ease, padding 0.35s cubic-bezier(.2, .7, .2, 1);
+}
+
+.menu-links a:hover {
+    padding-left: 0.18em;
+    color: var(--black);
+}
+
+.menu-foot {
+    margin-top: 28px;
+    font-weight: 600;
+}
+
+.menu a:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
 
 /* ---------- 00 Portada: portal de Avaspace ---------- */
 .hero {
-    min-height: 100vh;
-    padding: calc(var(--header-h) + 48px) 0 72px;
+    min-height: min(calc(100svh - 72px), 780px); /* deja ver la franja de los nombres */
+    padding: calc(var(--header-h) + 40px) 0 56px;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -209,13 +257,22 @@ h1, h2, h3, p, blockquote { margin: 0; }
     gap: 40px;
     align-items: center;
 }
+.hero-copy { grid-column: 1; }
 .hero-title { font-size: clamp(2.8rem, 5.4vw, 5.4rem); }
 .lead { font-size: 1.2rem; font-weight: 500; color: #B5B5B5; max-width: 480px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 
 /* Tres renders 3D, uno por universo con su logo y su color: Tech y Tools aparecen encima de Solutions.
    Vuelta de 12 s, 4 s por universo; los nombres se encienden al mismo ritmo. */
-.portal { width: 100%; max-width: 660px; margin: 0 auto; }
+/* Parado sobre la franja; el margen descuenta el aire de abajo de la imagen */
+.hero-floor { --portal: min(600px, 43vw); position: relative; background: var(--black); border-top: 1px solid var(--line-dark); }
+.portal {
+    position: absolute; bottom: 100%;
+    right: max(32px, calc((100vw - var(--container)) / 2 + 32px));
+    width: var(--portal);
+    margin-bottom: calc(var(--portal) * -0.055);
+    pointer-events: none;
+}
 .portal-stage { position: relative; aspect-ratio: 1200 / 1120; }
 .portal-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portal-tech { opacity: 0; animation: portal-tech 12s linear infinite; }
@@ -227,7 +284,7 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .portal-spark path { stroke-dasharray: 5 115; stroke-dashoffset: 6; animation: portal-spark 4s ease-in-out infinite; }
 @keyframes portal-spark { 0%, 10% { stroke-dashoffset: 6; } 80%, 100% { stroke-dashoffset: -101; } }
 
-.portal-names { display: flex; justify-content: center; gap: clamp(20px, 3vw, 44px); margin-top: 4px; }
+.portal-names { position: relative; display: flex; justify-content: center; gap: clamp(20px, 7vw, 110px); padding: 14px 20px; }
 .portal-names a {
     position: relative; padding: 12px 4px;
     font-size: 13px; font-weight: 600; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: var(--white);
@@ -248,7 +305,7 @@ h1, h2, h3, p, blockquote { margin: 0; }
 
 
 /* ---------- Secciones ---------- */
-.section { padding: 128px 0; position: relative; }
+.section { padding: 128px 0; }
 
 .section-light { background: var(--paper); color: var(--black); }
 .section-light .label { color: #7A7A7A; }
@@ -260,6 +317,36 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .essence li { padding-top: 22px; border-top: 2px solid var(--red); }
 .essence h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
 .essence p { font-size: 15px; color: #4A4A4A; max-width: 320px; }
+
+/* ---------- Secciones que se enciman al bajar (ver app.js) ---------- */
+.stack {
+    --h: 0px;
+    --fondo: var(--black);
+    position: sticky;
+    top: min(0px, calc(100svh - var(--h)));
+    /* Alarga su color bajo las esquinas redondas de la siguiente */
+    box-shadow: 0 28px 0 var(--fondo);
+}
+
+.stack.section-light {
+    --fondo: var(--paper);
+}
+
+.stack.universe-tech {
+    --fondo: var(--navy);
+}
+
+.stack.universe-tools {
+    --fondo: var(--orange);
+}
+
+.sheet {
+    border-radius: 28px 28px 0 0;
+}
+
+.stack-anchor {
+    display: block;
+}
 
 /* ---------- 01 Ecosistema: diagrama ---------- */
 .eco-head {
@@ -309,7 +396,7 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .branch-tools { --u: var(--orange); --ut: var(--deep-black); }
 
 /* ---------- 02–04 Universos (solo concepto + botón a su landing) ---------- */
-.universe { padding: 120px 0; position: relative; overflow: hidden; }
+.universe { padding: 120px 0; overflow: hidden; }
 .universe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .universe-grid-rev .universe-copy { order: 2; }
 .universe-copy .body-lg { margin-bottom: 36px; }
@@ -320,7 +407,7 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .btn-dark { background: var(--deep-black); color: var(--white); }
 
 /* Solutions: dos celulares 3D, cada uno abre su app */
-.universe-solutions { background: var(--black); border-top: 1px solid var(--line-dark); overflow: hidden; }
+.universe-solutions { background: var(--black); }
 .solutions-logo { width: 92px; height: auto; margin-bottom: 26px; }
 .apps { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 550px; margin: 0 auto; }
 .app { display: block; border-radius: 12px; }
@@ -567,7 +654,7 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .pill-tools { background: var(--orange); color: var(--deep-black); }
 
 /* ---------- 06 CTA ---------- */
-.section-cta { background: var(--black); padding-bottom: 64px; }
+.section-cta { position: relative; background: var(--black); padding-bottom: 64px; }
 .cta {
     border: 1px solid var(--line-dark);
     border-radius: 10px;
@@ -633,7 +720,8 @@ h1, h2, h3, p, blockquote { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .portal *, .portal-names a::after { animation: none; }
+    .menu, .menu-toggle span { transition: none; }
+    .portal *, .portal-names a, .portal-names a::after { animation: none; }
     .portal-names a { opacity: 1; }
     .tech-icon, .wire-flow, .app-phone { animation: none; }
     .maquina * { animation: none; }
@@ -652,7 +740,12 @@ h1, h2, h3, p, blockquote { margin: 0; }
     .branch { padding: 0 10px; }
     .universe-grid-rev .universe-copy { order: 0; }
     .universe { padding: 96px 0; }
-    .portal { max-width: 520px; }
+    /* El portal va debajo del texto: se le reserva su alto y, al subir, el texto se desvanece */
+    .hero, .hero-floor { --portal: min(480px, calc(100vw - 40px)); }
+    .hero { min-height: 0; padding-bottom: 24px; }
+    .hero-copy { padding-bottom: calc(var(--portal) * 0.88); }
+    .hero-copy > * { filter: opacity(var(--ver, 1)); }
+    .portal { right: calc(50% - var(--portal) / 2); }
     .compare-row { grid-template-columns: 1fr 1fr 1fr; }
     .compare-row .compare-key { grid-column: 1 / -1; margin-bottom: 8px; }
     .compare-head .compare-key { display: none; }
@@ -664,29 +757,12 @@ h1, h2, h3, p, blockquote { margin: 0; }
     :root { --header-h: 64px; }
     .container { padding: 0 20px; }
 
-    .menu-toggle { display: flex; }
-    .header, .header.scrolled { top: 10px; padding: 0 12px; }
-    .header-inner, .header.scrolled .header-inner { height: 54px; padding: 0 6px 0 20px; grid-template-columns: 1fr auto; }
-    .header.menu-open .header-inner { background: #141414; }
-    .nav {
-        display: block;
-        position: absolute; top: calc(100% + 8px); left: -1px; right: -1px;
-        padding: 10px;
-        background: #141414;
-        border: 1px solid var(--line-dark);
-        border-radius: 26px;
-        transform: translateY(-8px); opacity: 0; visibility: hidden;
-        transition: transform .3s ease, opacity .25s ease, visibility .3s;
-    }
-    .nav.open { transform: none; opacity: 1; visibility: visible; }
-    .nav-links { display: block; height: auto; }
-    .nav-links a { height: 50px; font-size: 16px; }
-    .nav-links a.active::before { content: ""; width: 3px; height: 16px; margin-right: 12px; background: var(--red); }
-    .nav-line { display: none; }
-    .nav-cta, .header.scrolled .nav-cta { justify-self: stretch; height: 50px; margin-top: 8px; font-size: 16px; }
+    .header-bar { padding: 12px calc(16px + var(--scrollbar, 0px)) 12px 16px; }
+    .menu { padding-inline: 20px; }
+    .menu-links a { padding-block: .6em; font-size: 1.5rem; }
 
     .section { padding: 80px 0; }
-    .hero { min-height: auto; padding: calc(var(--header-h) + 40px) 0 56px; }
+    .hero { padding: calc(var(--header-h) + 40px) 0 24px; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .hero-title { font-size: min(2.8rem, 12.4vw); }
     .hero-actions .btn { flex: 1 1 auto; }
